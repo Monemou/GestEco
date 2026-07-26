@@ -1,0 +1,28 @@
+# Backend Django
+backend/venv/
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.pyc
+backend/db.sqlite3
+backend/.env
+backend/media/
+backend/staticfiles/
+
+# Frontend Vue
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Mobile Flutter
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/build/
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/ios/Pods/
+mobile/*.iml
+
+# Général
+.DS_Store
+*.log

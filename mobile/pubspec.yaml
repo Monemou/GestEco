@@ -1,0 +1,35 @@
+name: ecole_privee_mobile
+description: Application mobile École Privée — élèves, parents et enseignants.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+  # Réseau & API
+  dio: ^5.7.0
+
+  # Stockage sécurisé des jetons JWT
+  flutter_secure_storage: ^9.2.2
+
+  # Gestion d'état
+  provider: ^6.1.2
+
+  # Typographie (IBM Plex Sans/Mono, Fraunces — cohérence avec le frontend Vue.js)
+  google_fonts: ^6.2.1
+
+  # Formatage des dates/nombres en français
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

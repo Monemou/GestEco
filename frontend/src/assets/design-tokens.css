@@ -1,0 +1,138 @@
+/* =========================================================================
+   Jeton de design — École Privée
+   Palette et typographie pensées pour un outil d'administration scolaire
+   francophone : sérieux et lisible au quotidien, avec une touche empruntée
+   au vocabulaire des registres et cachets administratifs plutôt qu'aux
+   codes visuels génériques d'un SaaS.
+   ========================================================================= */
+
+:root {
+  /* --- Couleurs --- */
+  --color-ink: #14213d;          /* texte principal, en-têtes */
+  --color-paper: #f6f3ed;        /* fond général, chaud et mat */
+  --color-surface: #ffffff;      /* cartes, tableaux, panneaux */
+  --color-indigo: #1d3461;       /* couleur de marque — sidebar, boutons primaires */
+  --color-indigo-light: #2e4c82;
+  --color-amber: #e3a008;        /* accent — actions, éléments actifs */
+  --color-amber-soft: #fbeecb;
+  --color-sage: #4c7a5d;         /* succès, statuts positifs (actif, validé, payé) */
+  --color-sage-soft: #e3ede6;
+  --color-clay: #b23a48;         /* alerte, statuts négatifs (inactif, impayé) */
+  --color-clay-soft: #f5e2e2;
+  --color-slate: #64707f;        /* texte secondaire */
+  --color-border: #e4ddcd;       /* bordures chaudes, discrètes */
+  --color-border-strong: #cfc6b0;
+
+  /* --- Typographie --- */
+  --font-display: "Fraunces", "Georgia", serif;      /* titres, wordmark */
+  --font-body: "IBM Plex Sans", system-ui, sans-serif; /* interface, texte courant */
+  --font-mono: "IBM Plex Mono", "Courier New", monospace; /* matricules, montants, dates, ids */
+
+  /* --- Échelle --- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --shadow-card: 0 1px 2px rgba(20, 33, 61, 0.06), 0 4px 12px rgba(20, 33, 61, 0.05);
+  --shadow-modal: 0 12px 40px rgba(20, 33, 61, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 14.5px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--color-ink);
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Focus clavier toujours visible — accessibilité */
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* --- Élément signature : le "cachet" administratif ---
+   Un badge de statut inspiré des tampons officiels utilisés sur les
+   bulletins et documents administratifs scolaires : bordure double fine,
+   légère rotation, lettres espacées. Utilisé pour tous les champs "statut". */
+.cachet {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px 3px 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  transform: rotate(-1.2deg);
+  white-space: nowrap;
+}
+
+.cachet::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.cachet--positif {
+  color: var(--color-sage);
+  background: var(--color-sage-soft);
+}
+
+.cachet--negatif {
+  color: var(--color-clay);
+  background: var(--color-clay-soft);
+}
+
+.cachet--neutre {
+  color: var(--color-slate);
+  background: #eef0f2;
+}
+
+.cachet--attente {
+  color: #92660a;
+  background: var(--color-amber-soft);
+}
